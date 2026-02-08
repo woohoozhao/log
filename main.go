@@ -6,8 +6,8 @@ import (
 
 func main() {
 	n := 10
-	glogo := glog.New()
-	glogo.Println("start")
+	logo := glog.New()
+	logo.Println("start")
 	glog.OutN(n)
-	glogo.Println("end")
+	logo.Println("end")
 }
