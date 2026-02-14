@@ -14,7 +14,6 @@ func New() *log.Logger {
 
 func OutN(n int) {
 	for i := range n {
-
 		loger.Println("current value is ", i)
 	}
 }
