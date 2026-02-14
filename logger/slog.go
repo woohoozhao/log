@@ -1,25 +1,27 @@
-package sslog
+package logger
 
 import (
 	"log/slog"
 	"os"
 )
 
-var logger *slog.Logger
+type SLogger struct {
+	logger *slog.Logger
+}
 
-func New() *slog.Logger {
+func NewS() *SLogger {
 	opt := &slog.HandlerOptions{
 		AddSource:   true,
 		Level:       slog.LevelInfo,
 		ReplaceAttr: nil,
 	}
-	logger = slog.New(slog.NewJSONHandler(os.Stdout, opt)).With("prefix", "sslog")
-	slog.SetDefault(logger)
-	return logger
+	logger := slog.New(slog.NewJSONHandler(os.Stdout, opt)).With("prefix", "sslog")
+
+	return &SLogger{logger: logger}
 }
 
-func OutN(n int) {
+func (s *SLogger) OutN(n int) {
 	for i := range n {
-		logger.Info("sslog outn", "current value is ", i)
+		s.logger.Info("sslog outn", "current value is ", i)
 	}
 }

@@ -1,13 +1,11 @@
 package main
 
 import (
-	"golog/glog"
+	"golog/logger"
 )
 
 func main() {
 	n := 10
-	logo := glog.New()
-	logo.Println("start")
-	glog.OutN(n)
-	logo.Println("end")
+	logger.New(logger.NewG())
+	logger.L.OutN(n)
 }
